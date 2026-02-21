@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Haven - Premium Hotel Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root { --primary: #b89146; --slate-900: #0f172a; }
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .hotel-title { font-family: 'Playfair Display', serif; }
+        
+        .section-fade { display: none; animation: fadeIn 0.5s ease-out; }
+        .active-section { display: block !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .modal-overlay { background-color: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .service-checkbox:checked + label { border-color: #b89146; background-color: #fefce8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-[60] bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('home')">
+                <div class="w-10 h-10 bg-amber-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <div>
+                    <h1 class="hotel-title text-xl font-bold text-slate-800 leading-none">LUXE HAVEN</h1>
+                    <span class="text-[9px] uppercase tracking-widest text-amber-600 font-bold">Resorts & Spa</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 uppercase text-[11px] font-bold tracking-widest text-slate-600">
+                <span onclick="showSection('home')" class="cursor-pointer hover:text-amber-600">Home</span>
+                <span onclick="showSection('rooms')" class="cursor-pointer hover:text-amber-600">Rooms</span>
+                <span onclick="showSection('facilities')" class="cursor-pointer hover:text-amber-600">Facilities</span>
+                <span onclick="showSection('contact')" class="cursor-pointer hover:text-amber-600">Contact</span>
+            </div>
+            
+            <button onclick="handleLogin()" id="loginBtn" class="bg-amber-600 text-white px-6 py-2 rounded-lg text-[11px] font-bold uppercase hover:bg-amber-700">LOGIN</button>
+        </nav>
+    </header>
+
+    <main class="pt-20">
+        <!-- HOME -->
+        <section id="home" class="section-fade active-section">
+            <div class="relative h-[70vh] w-full overflow-hidden bg-slate-900">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+                    <h2 class="hotel-title text-5xl md:text-7xl mb-4">Discover Serenity</h2>
+                    <p class="max-w-2xl text-slate-200 mb-8">World-class luxury at the heart of paradise. Experience hospitality like never before.</p>
+                    <button onclick="showSection('rooms')" class="bg-amber-600 px-8 py-3 rounded-full font-bold uppercase tracking-widest text-sm">Explore Rooms</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOMS -->
+        <section id="rooms" class="section-fade py-16 container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="hotel-title text-4xl mb-2">Our Suites</h2>
+                <div class="w-16 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Superior -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&q=80&w=600" class="h-48 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg">Superior Room</h3>
+                        <p class="text-amber-600 font-bold mb-4">Rs. 3,500 <span class="text-slate-400 text-xs font-normal">/night</span></p>
+                        <button onclick="openBooking('Superior Room', 3500)" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs uppercase hover:bg-amber-600 transition-colors">Book Now</button>
+                    </div>
+                </div>
+                <!-- Deluxe -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=600" class="h-48 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg">Deluxe Room</h3>
+                        <p class="text-amber-600 font-bold mb-4">Rs. 2,800 <span class="text-slate-400 text-xs font-normal">/night</span></p>
+                        <button onclick="openBooking('Deluxe Room', 2800)" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs uppercase hover:bg-amber-600 transition-colors">Book Now</button>
+                    </div>
+                </div>
+                <!-- Guest -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=600" class="h-48 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg">Guest Room</h3>
+                        <p class="text-amber-600 font-bold mb-4">Rs. 1,200 <span class="text-slate-400 text-xs font-normal">/night</span></p>
+                        <button onclick="openBooking('Guest Room', 1200)" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs uppercase hover:bg-amber-600 transition-colors">Book Now</button>
+                    </div>
+                </div>
+                <!-- Single -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80&w=600" class="h-48 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg">Single Room</h3>
+                        <p class="text-amber-600 font-bold mb-4">Rs. 800 <span class="text-slate-400 text-xs font-normal">/night</span></p>
+                        <button onclick="openBooking('Single Room', 800)" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs uppercase hover:bg-amber-600 transition-colors">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FACILITIES -->
+        <section id="facilities" class="section-fade py-16 bg-slate-900 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="hotel-title text-4xl mb-12">Our Services</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div><i class="fas fa-utensils text-3xl text-amber-600 mb-4"></i><p>Restaurant</p></div>
+                    <div><i class="fas fa-swimming-pool text-3xl text-amber-600 mb-4"></i><p>Swimming Pool</p></div>
+                    <div><i class="fas fa-dumbbell text-3xl text-amber-600 mb-4"></i><p>Gym Center</p></div>
+                    <div><i class="fas fa-wifi text-3xl text-amber-600 mb-4"></i><p>High Speed Wifi</p></div>
+                </div>
+                <button onclick="downloadBrochure()" class="mt-16 border border-white/20 px-8 py-3 rounded-full hover:bg-white hover:text-slate-900 transition-all uppercase text-xs font-bold tracking-widest">Download Brochure</button>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section-fade py-16 container mx-auto px-6">
+            <div class="bg-white rounded-3xl p-10 shadow-sm border border-slate-100 text-center max-w-2xl mx-auto">
+                <h2 class="hotel-title text-3xl mb-4">Contact Us</h2>
+                <p class="text-slate-500 mb-8">Available 24/7 for your assistance.</p>
+                <div class="space-y-2">
+                    <p class="font-bold">Hotline: +1 800 LUXE HAVEN</p>
+                    <p>Email: concierge@luxehaven.com</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOOKING MODAL -->
+    <div id="bookingModal" class="hidden fixed inset-0 z-[100] modal-overlay flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+            <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
+                <div>
+                    <h2 class="hotel-title text-xl">Complete Your Booking</h2>
+                    <p id="modalRoomType" class="text-amber-500 text-xs font-bold uppercase"></p>
+                </div>
+                <button onclick="closeModal('bookingModal')" class="text-white/50 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="p-8 overflow-y-auto custom-scroll" id="bookingFormContainer">
+                <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Personal Info -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">1. Personal Information</h4>
+                        <input type="text" id="fName" placeholder="Full Name" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm focus:outline-amber-600">
+                        <input type="email" id="fEmail" placeholder="Email Address" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm focus:outline-amber-600">
+                        <input type="tel" id="fPhone" placeholder="Contact No" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm focus:outline-amber-600">
+                        <input type="text" id="fCountry" placeholder="Country" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm focus:outline-amber-600">
+                    </div>
+
+                    <!-- Stay Details -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">2. Stay Details</h4>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Bed Type</label>
+                            <select id="fBed" class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm">
+                                <option value="Single Bed">Single Bed</option>
+                                <option value="Double Bed">Double Bed</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase">Check In</label>
+                                <input type="date" id="fIn" onchange="calculateTotal()" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase">Check Out</label>
+                                <input type="date" id="fOut" onchange="calculateTotal()" required class="w-full bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="md:col-span-2 space-y-4 pt-4 border-t border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">3. Add-on Services</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                            <div class="relative">
+                                <input type="checkbox" id="srv_breakfast" value="150" onchange="calculateTotal()" class="hidden service-checkbox">
+                                <label for="srv_breakfast" class="block text-center border-2 border-slate-100 p-3 rounded-2xl cursor-pointer hover:border-amber-200 transition-all">
+                                    <i class="fas fa-coffee text-amber-600 mb-1"></i>
+                                    <p class="text-[10px] font-bold">Breakfast</p>
+                                    <p class="text-[9px] text-slate-400">Rs. 150</p>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="srv_lunch" value="200" onchange="calculateTotal()" class="hidden service-checkbox">
+                                <label for="srv_lunch" class="block text-center border-2 border-slate-100 p-3 rounded-2xl cursor-pointer hover:border-amber-200 transition-all">
+                                    <i class="fas fa-hamburger text-amber-600 mb-1"></i>
+                                    <p class="text-[10px] font-bold">Lunch</p>
+                                    <p class="text-[9px] text-slate-400">Rs. 200</p>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="srv_dinner" value="200" onchange="calculateTotal()" class="hidden service-checkbox">
+                                <label for="srv_dinner" class="block text-center border-2 border-slate-100 p-3 rounded-2xl cursor-pointer hover:border-amber-200 transition-all">
+                                    <i class="fas fa-utensils text-amber-600 mb-1"></i>
+                                    <p class="text-[10px] font-bold">Dinner</p>
+                                    <p class="text-[9px] text-slate-400">Rs. 200</p>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="srv_gym" value="500" onchange="calculateTotal()" class="hidden service-checkbox">
+                                <label for="srv_gym" class="block text-center border-2 border-slate-100 p-3 rounded-2xl cursor-pointer hover:border-amber-200 transition-all">
+                                    <i class="fas fa-dumbbell text-amber-600 mb-1"></i>
+                                    <p class="text-[10px] font-bold">Gym</p>
+                                    <p class="text-[9px] text-slate-400">Rs. 500</p>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="srv_pool" value="0" onchange="calculateTotal()" class="hidden service-checkbox">
+                                <label for="srv_pool" class="block text-center border-2 border-slate-100 p-3 rounded-2xl cursor-pointer hover:border-amber-200 transition-all">
+                                    <i class="fas fa-swimming-pool text-amber-600 mb-1"></i>
+                                    <p class="text-[10px] font-bold">Pool</p>
+                                    <p class="text-[9px] text-slate-400">Free</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment -->
+                    <div class="md:col-span-2 space-y-4 pt-4 border-t border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center">4. Payment Type</h4>
+                        <div class="flex justify-center space-x-4">
+                            <button type="button" onclick="setPayment('Cash')" id="p_cash" class="flex-1 border-2 border-slate-100 p-4 rounded-2xl hover:border-amber-500 font-bold text-sm">Cash</button>
+                            <button type="button" onclick="setPayment('Online')" id="p_online" class="flex-1 border-2 border-slate-100 p-4 rounded-2xl hover:border-amber-500 font-bold text-sm">Online Payment</button>
+                        </div>
+                        <div id="qrDiv" class="hidden text-center bg-slate-50 p-4 rounded-2xl">
+                            <p class="text-[10px] font-bold text-amber-600 uppercase mb-2">Scan & Pay</p>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=LuxeHaven" class="mx-auto rounded border-4 border-white">
+                        </div>
+                    </div>
+
+                    <!-- Summary & Submit -->
+                    <div class="md:col-span-2 flex items-center justify-between pt-6 border-t border-slate-100">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Estimated Total</p>
+                            <p class="text-3xl font-bold hotel-title text-amber-600">Rs. <span id="totalDisplay">0</span></p>
+                        </div>
+                        <button type="button" onclick="confirmBooking()" class="bg-amber-600 text-white px-10 py-4 rounded-2xl font-bold uppercase tracking-widest text-sm shadow-xl shadow-amber-600/20">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- INVOICE SUCCESS -->
+            <div id="invoiceContainer" class="hidden p-8 overflow-y-auto custom-scroll text-center">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 class="hotel-title text-3xl mb-1">Booking Confirmed</h3>
+                <p class="text-slate-400 text-sm mb-8">Thank you for choosing Luxe Haven.</p>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 text-left max-w-lg mx-auto mb-8">
+                    <div class="flex justify-between items-start border-b pb-4 mb-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Invoice For</p>
+                            <p id="inv_name" class="font-bold text-lg"></p>
+                            <p id="inv_details" class="text-xs text-slate-500"></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Room Type</p>
+                            <p id="inv_room" class="font-bold text-amber-600"></p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm border-b pb-4 mb-4">
+                        <div class="flex justify-between"><span>Bed Type:</span><span id="inv_bed" class="font-semibold"></span></div>
+                        <div class="flex justify-between"><span>Check-in:</span><span id="inv_in" class="font-semibold"></span></div>
+                        <div class="flex justify-between"><span>Check-out:</span><span id="inv_out" class="font-semibold"></span></div>
+                        <div class="flex justify-between"><span>Payment:</span><span id="inv_pay" class="font-bold text-amber-600"></span></div>
+                    </div>
+                    <div class="space-y-1 mb-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Services Included</p>
+                        <div id="inv_services" class="text-xs text-slate-600 flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="flex justify-between items-center text-xl font-bold border-t pt-4">
+                        <span>Total Paid:</span>
+                        <span class="text-amber-600">Rs. <span id="inv_total"></span></span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4 max-w-lg mx-auto">
+                    <button onclick="window.print()" class="flex-1 border border-slate-200 py-3 rounded-xl font-bold text-xs uppercase tracking-widest"><i class="fas fa-print mr-2"></i>Print</button>
+                    <button onclick="closeModal('bookingModal')" class="flex-1 bg-slate-900 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-widest">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRoom = { name: '', basePrice: 0 };
+        let currentPayment = '';
+
+        function showSection(id) {
+            document.querySelectorAll('.section-fade').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(id).classList.add('active-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openBooking(name, price) {
+            currentRoom = { name, basePrice: price };
+            currentPayment = '';
+            document.getElementById('modalRoomType').innerText = name;
+            document.getElementById('bookingForm').reset();
+            document.getElementById('totalDisplay').innerText = price.toLocaleString();
+            document.getElementById('bookingFormContainer').classList.remove('hidden');
+            document.getElementById('invoiceContainer').classList.add('hidden');
+            document.getElementById('qrDiv').classList.add('hidden');
+            document.querySelectorAll('#p_cash, #p_online').forEach(b => b.classList.remove('border-amber-500', 'bg-amber-50'));
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function setPayment(type) {
+            currentPayment = type;
+            document.querySelectorAll('#p_cash, #p_online').forEach(b => b.classList.remove('border-amber-500', 'bg-amber-50'));
+            const activeBtn = type === 'Cash' ? 'p_cash' : 'p_online';
+            document.getElementById(activeBtn).classList.add('border-amber-500', 'bg-amber-50');
+            document.getElementById('qrDiv').classList.toggle('hidden', type !== 'Online');
+        }
+
+        function calculateTotal() {
+            let total = currentRoom.basePrice;
+            
+            // Add services
+            if(document.getElementById('srv_breakfast').checked) total += 150;
+            if(document.getElementById('srv_lunch').checked) total += 200;
+            if(document.getElementById('srv_dinner').checked) total += 200;
+            if(document.getElementById('srv_gym').checked) total += 500;
+            
+            // Days multiplier
+            const cin = new Date(document.getElementById('fIn').value);
+            const cout = new Date(document.getElementById('fOut').value);
+            if(cin && cout && cout > cin) {
+                const diffTime = Math.abs(cout - cin);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                total = total * diffDays;
+            }
+
+            document.getElementById('totalDisplay').innerText = total.toLocaleString();
+            return total;
+        }
+
+        function confirmBooking() {
+            const name = document.getElementById('fName').value;
+            const email = document.getElementById('fEmail').value;
+            const phone = document.getElementById('fPhone').value;
+            const country = document.getElementById('fCountry').value;
+            const cin = document.getElementById('fIn').value;
+            const cout = document.getElementById('fOut').value;
+
+            if(!name || !email || !phone || !country || !cin || !cout) {
+                alert("Please fill all required fields.");
+                return;
+            }
+            if(!currentPayment) {
+                alert("Please select a payment type.");
+                return;
+            }
+
+            const total = calculateTotal();
+
+            // Populate Invoice
+            document.getElementById('inv_name').innerText = name;
+            document.getElementById('inv_details').innerText = `${phone} | ${email} | ${country}`;
+            document.getElementById('inv_room').innerText = currentRoom.name;
+            document.getElementById('inv_bed').innerText = document.getElementById('fBed').value;
+            document.getElementById('inv_in').innerText = cin;
+            document.getElementById('inv_out').innerText = cout;
+            document.getElementById('inv_pay').innerText = currentPayment;
+            document.getElementById('inv_total').innerText = total.toLocaleString();
+
+            const services = [];
+            if(document.getElementById('srv_breakfast').checked) services.push('Breakfast');
+            if(document.getElementById('srv_lunch').checked) services.push('Lunch');
+            if(document.getElementById('srv_dinner').checked) services.push('Dinner');
+            if(document.getElementById('srv_gym').checked) services.push('Gym');
+            if(document.getElementById('srv_pool').checked) services.push('Pool (Free)');
+            
+            const srvBox = document.getElementById('inv_services');
+            srvBox.innerHTML = services.map(s => `<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded-md">${s}</span>`).join('');
+            if(services.length === 0) srvBox.innerHTML = 'None';
+
+            document.getElementById('bookingFormContainer').classList.add('hidden');
+            document.getElementById('invoiceContainer').classList.remove('hidden');
+        }
+
+        function downloadBrochure() {
+            const content = `LUXE HAVEN RESORTS & SPA\n\nROOM PRICING (Per Night):\n- Superior Room: Rs. 3500\n- Deluxe Room: Rs. 2800\n- Guest Room: Rs. 1200\n- Single Room: Rs. 800\n\nOPTIONAL SERVICES:\n- Breakfast: Rs. 150\n- Lunch: Rs. 200\n- Dinner: Rs. 200\n- Gym: Rs. 500\n- Swimming Pool: FREE\n\nExperience luxury today!`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'Luxe-Haven-Services.txt';
+            a.click();
+        }
+
+        function handleLogin() {
+            const btn = document.getElementById('loginBtn');
+            if(btn.innerText === 'LOGIN') {
+                btn.innerText = 'GUEST USER';
+                btn.classList.replace('bg-amber-600', 'bg-slate-100');
+                btn.classList.add('text-slate-700');
+            } else {
+                btn.innerText = 'LOGIN';
+                btn.classList.replace('bg-slate-100', 'bg-amber-600');
+                btn.classList.remove('text-slate-700');
+            }
+        }
+    </script>
+</body>
+</html>
